@@ -1,7 +1,11 @@
 ### 1.9.1.3
 
+changes:
+- Console::output now supports indentation level to indent printed messages
+
 fixes:
 - Oracle handler class now allows access to internal Oracle error message
+- ControllerLoader's load() method has been updated, as it did not handle console parameters properly
 
 ### 1.9.1.2
 

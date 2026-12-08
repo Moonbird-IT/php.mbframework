@@ -31,14 +31,10 @@ abstract class ControllerLoader
 
     // define the controller based on usage, ...
     if (php_sapi_name() == 'cli') {
-      if ($paramControllerName != '') {
-        $paramController = $paramControllerName;
-      } else {
-        $shortOptions = "c::";
-        $longOptions = ["controller::"];
-        $options = getopt($shortOptions, $longOptions);
-        $paramController = htmlspecialchars($options[$paramControllerName] ?? '', ENT_QUOTES, 'UTF-8');
-      }
+      $shortOptions = "c::";
+      $longOptions = ["controller::"];
+      $options = getopt($shortOptions, $longOptions);
+      $paramController = htmlspecialchars($options[$paramControllerName] ?? '', ENT_QUOTES, 'UTF-8');
     } else {
       $paramController = filter_input(INPUT_GET, $paramControllerName, FILTER_SANITIZE_STRING);
     }
